@@ -1,4 +1,4 @@
-FROM maven:3.10.0-amazoncorretto-21@sha256:9f817dbf24e058d433223e72d59c4f89cc9ca4634f053a9e40debfe09a234ffa AS build
+FROM maven:3.10.2-amazoncorretto-21@sha256:42d2cf0ecd88292708c764d43f9355da1b3b451b06038f3dc4cb22a97a712d28 AS build
 WORKDIR /app
 
 ADD pom.xml .
