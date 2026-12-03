@@ -1,5 +1,7 @@
 # palveluvayla
 
+The CDK package in the repository root and the release-notes tooling in `scripts/ci` use pnpm 12.21.0 via Corepack. Run `corepack enable` before using pnpm; repository scripts enable Corepack automatically where needed.
+
 - [Palvelukortti](https://wiki.eduuni.fi/pages/viewpage.action?pageId=494639058)
 - [Liityntäpalvelimen vanhenevien varmenteiden uusiminen](https://palveluhallinta.suomi.fi/fi/tuki/artikkelit/592bd1c103f6d100018db5c7)
 

@@ -21,7 +21,7 @@ function deploy {
   local -r env="$1"
   require_docker
   init_nodejs
-  npm_ci_if_package_lock_has_changed
+  pnpm_ci
   if [ "${env}" == "util" ]; then
     deploy_util
   else
@@ -32,7 +32,7 @@ function deploy {
 function deploy_util {
   bootstrap_cdk
   export_aws_credentials "util"
-  npx cdk --app "npx ts-node ${repo}/src/cdk-app-util.ts" deploy --require-approval never --all
+  pnpm exec cdk --app "pnpm exec ts-node ${repo}/src/cdk-app-util.ts" deploy --require-approval never --all
 }
 
 function deploy_env {
@@ -46,7 +46,7 @@ function deploy_env {
     export CDK_DEPLOY_TARGET_REGION=${region}
   fi
   login_to_docker_if_possible
-  ENV="${env}" npx cdk --app "npx ts-node ${repo}/src/cdk-app.ts" deploy --require-approval never --all
+  ENV="${env}" pnpm exec cdk --app "pnpm exec ts-node ${repo}/src/cdk-app.ts" deploy --require-approval never --all
 }
 
 function bootstrap_cdk {
@@ -54,7 +54,7 @@ function bootstrap_cdk {
   util_account_id=$(get_aws_account_id_of_env "util")
   region=$(get_aws_region_of_env "util")
   info "Bootstrapping CDK for util account ${util_account_id}/${region}"
-  npx cdk bootstrap aws://${util_account_id}/${region}
+  pnpm exec cdk bootstrap aws://${util_account_id}/${region}
 
   for e in dev qa prod; do
     export_aws_credentials "util"
@@ -64,7 +64,7 @@ function bootstrap_cdk {
     info "Setting up CDK deployment target policy for env ${e}"
     setup_cdk_deployment_target_policies
     info "Bootstrapping CDK for env ${e} at ${account_id}/${region}"
-    npx cdk bootstrap aws://${account_id}/${region} \
+    pnpm exec cdk bootstrap aws://${account_id}/${region} \
       --trust ${util_account_id} \
       --trust-for-lookup ${util_account_id} \
       --cloudformation-execution-policies "arn:aws:iam::${account_id}:policy/CDKDeploymentTargetPermissions"
@@ -72,7 +72,7 @@ function bootstrap_cdk {
 }
 
 function setup_cdk_deployment_target_policies {
-  npx ts-node "${repo}/src/setup-cdk-deployment-target-policy.ts"
+  pnpm exec ts-node "${repo}/src/setup-cdk-deployment-target-policy.ts"
 }
 
 function get_aws_region_of_env {
@@ -98,32 +98,12 @@ function get_aws_account_id {
   aws sts get-caller-identity --query Account --output text
 }
 
-function npm_ci_if_package_lock_has_changed {
-  info "Checking if npm ci needs to be run"
-  require_command shasum
-  local -r checksum_file=".package-lock.json.checksum"
-
-  function run_npm_ci {
-    npm ci
-    shasum package-lock.json >"$checksum_file"
-  }
-  function run_npm_install {
-    npm install
-    shasum package-lock.json >"$checksum_file"
-  }
-
-  if [ ! -f "package-lock.json" ]; then
-    info "No package-lock.json found; running npm install"
-    run_npm_install
-  elif [ ! -f "$checksum_file" ]; then
-    echo "new package-lock.json; running npm ci"
-    run_npm_ci
-  elif ! shasum --check "$checksum_file"; then
-    info "package-lock.json seems to have changed, running npm ci"
-    run_npm_ci
-  else
-    info "package-lock.json doesn't seem to have changed, skipping npm ci"
+function pnpm_ci {
+  require_command pnpm
+  if [ ! -f "package.json" ]; then
+    fatal "package.json is missing"
   fi
+  pnpm ci
 }
 
 function init_nodejs {
@@ -137,6 +117,7 @@ function init_nodejs {
   else
     install_nodejs_via_nvm "$nvmrc_node_version"
   fi
+  corepack enable
 }
 
 function node_is_installed {
