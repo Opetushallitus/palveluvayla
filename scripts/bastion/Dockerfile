@@ -1,4 +1,4 @@
-FROM amazon/aws-cli:2.44.1@sha256:376715c9991e3370ee6580edaf4eaf488a4d9a04274b35bd9db76771f9e0d959
+FROM amazon/aws-cli:2.44.3@sha256:d65adaae3d922167c7e726bc66049180e199db21b69fe73677d4a1c134064ee6
 
 ARG system_arch
 RUN curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/linux_${system_arch}/session-manager-plugin.rpm" -o "session-manager-plugin.rpm"
