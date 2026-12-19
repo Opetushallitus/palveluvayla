@@ -6,7 +6,7 @@
     "@types/aws-lambda": "8.10.165",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
-    "aws-cdk": "2.1150.0",
+    "aws-cdk": "2.1151.0",
     "aws-cdk-lib": "2.279.0",
     "constructs": "10.8.1",
     "prettier": "3.10.3",
