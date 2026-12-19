@@ -1,4 +1,4 @@
-FROM public.ecr.aws/amazonlinux/amazonlinux:2023@sha256:9285a494aa14d4abba53a79af576ac2662b2a13a103beba224293707a8fd253d
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023@sha256:9e9af0f7601231ecd771b27e649d6a6e857f3b527d269950c648cc5eaf4cfa1f
 
 RUN dnf install -y findutils \
     && dnf clean all
