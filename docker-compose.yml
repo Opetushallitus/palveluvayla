@@ -35,7 +35,7 @@ services:
       - xroad-primary-security-server
 
   xroad-db:
-    image: postgres:16.16@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c070af2939212c35
+    image: postgres:16.16@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
     container_name: xroad-db
     command: ["postgres", "-c", "log_statement=all"]
     healthcheck:
