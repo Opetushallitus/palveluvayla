@@ -27,7 +27,7 @@ export type Config = {
     clientSubsystemId: string;
     serviceIds: string[];
   }>;
-  upgradeXroadTo762: boolean;
+  upgradeXroadTo765: boolean;
 };
 
 export function getConfig(env: EnvName): Config {
@@ -77,7 +77,7 @@ const prod: Config = {
       serviceIds: ["opintoOikeudetService", "suomiFiRekisteritiedot"],
     },
   ],
-  upgradeXroadTo762: true,
+  upgradeXroadTo765: false,
 };
 
 const qa: Config = {
@@ -117,7 +117,7 @@ const qa: Config = {
       serviceIds: ["opintoOikeudetService", "suomiFiRekisteritiedot"],
     },
   ],
-  upgradeXroadTo762: true,
+  upgradeXroadTo765: true,
 };
 
 const dev: Config = {
@@ -162,5 +162,5 @@ const dev: Config = {
       serviceIds: ["opintoOikeudetService", "suomiFiRekisteritiedot", "ping"],
     },
   ],
-  upgradeXroadTo762: false,
+  upgradeXroadTo765: true,
 };
